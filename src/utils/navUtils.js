@@ -260,3 +260,18 @@ export const calculateETA = (distance, speed, startDate) => {
 
     return arrivalTime;
 };
+
+export const ddToDmmFloat = (decimalDegrees) => {
+    if (decimalDegrees === null || decimalDegrees === undefined || isNaN(decimalDegrees)) return null;
+    const isNegative = decimalDegrees < 0;
+    const absVal = Math.abs(decimalDegrees);
+    const degrees = Math.floor(absVal);
+    const minutes = (absVal - degrees) * 60;
+
+    // Combine to DMM "float" representation: DD.MM = degrees + minutes / 100
+    // Example: 35 deg 6 min -> 35.06
+    let dmmVal = degrees + minutes / 100;
+    if (isNegative) dmmVal = -dmmVal;
+
+    return dmmVal;
+};

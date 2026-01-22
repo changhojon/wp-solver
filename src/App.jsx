@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { parseCoordinate, calculateMercator, formatDMM, solveIntermediate } from './utils/navUtils';
+import { parseCoordinate, calculateMercator, formatDMM, solveIntermediate, ddToDmmFloat } from './utils/navUtils';
 
 function App() {
   // Always start with 2 waypoints for WP Solver
@@ -121,7 +121,10 @@ function App() {
     // Solve
     const result = solveIntermediate(wp1Obj, wp2Obj, 'lat', solverLat);
     if (result) {
-      setSolverLon(result.lon.toFixed(4));
+      // User expects DMM-like output (e.g. -67.5508)
+      // Result.lon is DD (-67.9179). Convert to DMM float.
+      const dmmLon = ddToDmmFloat(result.lon);
+      setSolverLon(dmmLon ? dmmLon.toFixed(4) : '');
     } else {
       alert("Calculation failed (Point may not be on line or parallel sailing not supported for this input).");
     }
@@ -139,7 +142,9 @@ function App() {
 
     const result = solveIntermediate(wp1Obj, wp2Obj, 'lon', solverLon);
     if (result) {
-      setSolverLat(result.lat.toFixed(4));
+      // Convert result Lat to DMM float
+      const dmmLat = ddToDmmFloat(result.lat);
+      setSolverLat(dmmLat ? dmmLat.toFixed(4) : '');
     } else {
       alert("Calculation failed.");
     }
@@ -271,6 +276,13 @@ function App() {
           </tbody>
         </table>
       </div>
+      <footer style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.8rem', color: '#888', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
+        <p>Created by changhojon</p>
+        <p>
+          Email: <a href="mailto:changhojon@gmail.com" style={{ color: '#666', textDecoration: 'none' }}>changhojon@gmail.com</a> |
+          Website: <a href="https://changhojon.github.io" target="_blank" rel="noreferrer" style={{ color: '#666', textDecoration: 'none' }}>changhojon.github.io</a>
+        </p>
+      </footer>
     </div>
   );
 }
