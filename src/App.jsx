@@ -281,7 +281,7 @@ function App() {
         <p>
           Email: <a href="mailto:changhojon@gmail.com" style={{ color: '#666', textDecoration: 'none' }}>changhojon@gmail.com</a> |
           Website: <a href="https://changhojon.github.io" target="_blank" rel="noreferrer" style={{ color: '#666', textDecoration: 'none' }}>changhojon.github.io</a> <br />
-          <a href="https://amzn.to/4qEvXOC" target="_blank" rel="noreferrer" style={{ color: '#666', textDecoration: 'none', marginTop: '0.5rem', display: 'inline-block' }}>Amazon Books: Seamanship Secrets</a> <br />
+          <a href="https://amzn.to/4qEvXOC" target="_blank" rel="noreferrer" style={{ color: '#666', textDecoration: 'none', marginTop: '0.5rem', display: 'inline-block' }}>[Ad] Amazon Books: Seamanship Secrets</a> <br />
           <a href="https://facebook.com/changho.jon" target="_blank" rel="noreferrer" style={{ color: '#666', textDecoration: 'none', marginTop: '0.2rem', display: 'inline-block' }}>Facebook Profile</a>
         </p>
       </footer>
